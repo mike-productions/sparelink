@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f3f5f8" />
+    <meta name="description" content="Chat with SpareLink customers and sellers about breakdown requests." />
+    <title>Messages | SpareLink</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/tokens.css" />
+    <link rel="stylesheet" href="assets/css/chat.css" />
+    <script src="assets/js/chat.js" defer></script>
+  </head>
+  <body>
+    <div class="chat-app" id="chat-app">
+      <header class="app-header">
+        <a class="brand" href="index.html" aria-label="SpareLink home">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none"><path d="M3 8 14 3v26L3 24V8Z" fill="currentColor"/><path d="m19 7 10 5v17l-10-5V7Z" fill="currentColor" opacity=".62"/><path d="m14 3 5 4v17l-5 5V3Z" fill="currentColor" opacity=".32"/></svg>
+          </span>
+          <span>Spare<span>Link</span></span>
+        </a>
+        <div class="header-center"><span class="header-status"></span> Demo messages stay in this browser session; nothing is sent</div>
+        <div class="header-actions">
+          <a class="header-link" href="report.html">Find parts</a>
+          <a class="profile-button" href="profile.html" aria-label="Your profile">WK</a>
+        </div>
+      </header>
+
+      <main class="chat-layout" data-mobile-view="conversation">
+        <aside class="inbox-sidebar" aria-label="Conversation inbox">
+          <div class="inbox-heading">
+            <div><p class="eyebrow">YOUR SPARELINK INBOX</p><h1>Messages</h1></div>
+            <button class="new-chat-button" id="new-chat" type="button" aria-label="Start a new conversation" title="Start a new conversation">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+          </div>
+          <label class="inbox-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+            <input id="conversation-search" type="search" placeholder="Search conversations" aria-label="Search conversations" />
+            <kbd>⌘ K</kbd>
+          </label>
+          <div class="inbox-filters" role="group" aria-label="Filter conversations">
+            <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">All <span id="all-count">4</span></button>
+            <button class="filter-chip" type="button" data-filter="unread" aria-pressed="false">Unread <span id="unread-count">2</span></button>
+            <button class="filter-chip" type="button" data-filter="sellers" aria-pressed="false">Sellers</button>
+          </div>
+          <div class="conversation-list" id="conversation-list" aria-label="Conversations"></div>
+          <div class="inbox-footer"><span class="demo-dot"></span> Frontend demo · messages are not sent to a server</div>
+        </aside>
+
+        <section class="conversation-view" aria-label="Conversation">
+          <header class="conversation-header">
+            <button class="mobile-back" id="back-to-inbox" type="button" aria-label="Back to conversations">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h12"/></svg>
+            </button>
+            <div class="contact-avatar" id="contact-avatar">KA</div>
+            <div class="contact-heading">
+              <h2 id="contact-name">Kirinyaga Rd Auto Spares</h2>
+              <p><span class="online-dot"></span><span id="contact-subtitle">Seller · Usually replies within 10 minutes</span></p>
+            </div>
+            <div class="conversation-actions">
+              <button class="header-icon-button" id="call-contact" type="button" aria-label="Call contact" title="Call contact">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16.4v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.1 3.7 2 2 0 0 1 3.1 1.5h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L7 9.5a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg>
+              </button>
+              <button class="header-icon-button" id="conversation-menu" type="button" aria-label="Conversation options" title="Conversation options">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
+              </button>
+            </div>
+          </header>
+
+          <div class="request-context" id="request-context">
+            <span class="context-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3 3.8 7.5 12 12l8.2-4.5L12 3Z"/><path d="m3.8 12 8.2 4.5 8.2-4.5"/></svg>
+            </span>
+            <div class="context-copy"><span>ABOUT THIS REQUEST</span><strong id="context-title">Toyota Probox 2012 · Alternator</strong></div>
+            <span class="context-status" id="context-status">Open request</span>
+            <a href="user-dashboard.html#requests" aria-label="View breakdown requests">View <span aria-hidden="true">↗</span></a>
+          </div>
+
+          <div class="message-area" id="message-area" aria-live="polite"></div>
+
+          <form class="composer" id="message-form">
+            <div class="attachment-preview" id="attachment-preview" hidden></div>
+            <div class="composer-row">
+              <button class="attach-button" id="attach-file" type="button" aria-label="Attach a file" title="Attach a file">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m20.5 11.5-8.8 8.8a6 6 0 0 1-8.5-8.5l9.1-9.1a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg>
+              </button>
+              <input id="attachment-input" type="file" hidden />
+              <label class="message-input-label" for="message-input">
+                <textarea id="message-input" rows="1" maxlength="2000" placeholder="Write a message..." aria-label="Write a message"></textarea>
+              </label>
+              <button class="send-button" id="send-message" type="submit" aria-label="Send message" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-7.5 18-3.8-7.7L2 9.5 21 3Z"/><path d="m9.7 13.3 5-5"/></svg>
+              </button>
+            </div>
+            <div class="composer-hint"><span>Enter to send · Shift + Enter for a new line</span><span id="message-count">0 / 2000</span></div>
+          </form>
+        </section>
+
+        <aside class="details-panel" aria-label="Conversation details">
+          <div class="details-heading"><h2>Request details</h2><button class="details-close" id="close-details" type="button" aria-label="Close request details">×</button></div>
+          <div class="request-card">
+            <div class="request-card-top"><span class="request-type">BREAKDOWN REQUEST</span><span class="request-id" id="request-id">#SL-2048</span></div>
+            <h3 id="details-vehicle">Toyota Probox 2012</h3>
+            <p class="part-line" id="details-part">Alternator · Engine parts</p>
+            <div class="details-divider"></div>
+            <div class="detail-line"><span>Customer</span><strong id="details-customer">Wanjiru Kamau</strong></div>
+            <div class="detail-line"><span>Location</span><strong id="details-location">Nairobi, Kenya</strong></div>
+            <div class="detail-line"><span>Request status</span><strong class="status-text" id="details-status">Open</strong></div>
+            <a class="view-request-link" href="user-dashboard.html#requests">View customer requests <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="safety-note">
+            <span class="safety-icon" aria-hidden="true">✓</span>
+            <div><strong>Keep it on SpareLink</strong><p>Share details and agree on the part before arranging payment or delivery.</p></div>
+          </div>
+          <div class="contact-card">
+            <h3>About this contact</h3>
+            <div class="contact-detail"><span class="contact-symbol">✦</span><span id="contact-type">Verified seller</span></div>
+            <div class="contact-detail"><span class="contact-symbol">◷</span><span id="response-time">Usually replies within 10 minutes</span></div>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <dialog class="new-chat-dialog" id="new-chat-dialog">
+      <form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="Close dialog">×</button></form>
+      <p class="eyebrow">SPARELINK MESSAGES</p>
+      <h2>Start a conversation</h2>
+      <form id="new-chat-form" class="new-chat-form">
+        <label>Contact name<input name="name" type="text" placeholder="Enter a seller or customer name" required /></label>
+        <label>Contact type<select name="type"><option value="seller">Seller</option><option value="customer">Customer</option></select></label>
+        <label>What are you discussing?<input name="topic" type="text" placeholder="e.g. Toyota Axio brake pads" /></label>
+        <button class="create-chat-button" type="submit">Start chat</button>
+      </form>
+    </dialog>
+
+    <div class="toast" id="chat-toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

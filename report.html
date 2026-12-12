@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f2f4f8" />
+    <meta name="description" content="Report a vehicle breakdown and request nearby spare parts." />
+    <title>Report a breakdown | SpareLink</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/tokens.css" />
+    <link rel="stylesheet" href="assets/css/report.css" />
+    <script src="assets/js/report.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav-inner" aria-label="Main navigation">
+        <a class="wordmark" href="index.html" aria-label="SpareLink home">
+          <span class="wordmark-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none"><path d="M3 8 14 3v26L3 24V8Z" fill="currentColor"/><path d="m19 7 10 5v17l-10-5V7Z" fill="currentColor" opacity=".62"/><path d="m14 3 5 4v17l-5 5V3Z" fill="currentColor" opacity=".32"/></svg>
+          </span>
+          SpareLink
+        </a>
+        <a class="find-parts-link" href="#part-needed">Find parts</a>
+      </nav>
+    </header>
+
+    <main class="report-page">
+      <div class="page-heading">
+        <p class="eyebrow">GET THE HELP YOU NEED</p>
+        <h1>Report a breakdown</h1>
+        <p class="page-subtitle">Describe the issue and the part you need. This demo shows the details sellers would use to prepare a quotation.</p>
+      </div>
+
+      <form class="report-card" id="breakdown-form">
+        <section class="form-section" aria-labelledby="vehicle-heading">
+          <h2 id="vehicle-heading"><span>1.</span> Your vehicle</h2>
+          <label class="form-field">
+            <span>Saved vehicle <span class="optional-note">(optional)</span></span>
+            <select id="vehicle-select" name="savedVehicle">
+              <option value="">Choose a saved vehicle or enter details below</option>
+              <option value="Toyota Axio 2016" data-make="Toyota" data-model="Axio" data-year="2016" data-registration="KDA 731G">Toyota Axio 2016 · KDA 731G</option>
+              <option value="Toyota Probox 2012" data-make="Toyota" data-model="Probox" data-year="2012" data-registration="KCB 482M">Toyota Probox 2012 · KCB 482M</option>
+              <option value="Nissan Note 2010" data-make="Nissan" data-model="Note" data-year="2010" data-registration="KDM 219F">Nissan Note 2010 · KDM 219F</option>
+            </select>
+          </label>
+          <div class="vehicle-fields">
+            <label class="form-field" for="vehicle-make"><span>Make</span><input id="vehicle-make" name="vehicleMake" type="text" placeholder="e.g. Toyota" autocomplete="off" required /></label>
+            <label class="form-field" for="vehicle-model"><span>Model</span><input id="vehicle-model" name="vehicleModel" type="text" placeholder="e.g. Probox" autocomplete="off" required /></label>
+            <label class="form-field" for="vehicle-year"><span>Year</span><input id="vehicle-year" name="vehicleYear" type="number" min="1950" max="2027" placeholder="2012" required /></label>
+            <label class="form-field" for="vehicle-registration"><span>Registration number</span><input id="vehicle-registration" name="registration" type="text" placeholder="e.g. KCB 482M" autocomplete="off" required /></label>
+          </div>
+          <p class="field-hint">Need to save another vehicle? <button class="inline-link" type="button" id="add-vehicle">Add a saved vehicle</button></p>
+        </section>
+
+        <section class="form-section" aria-labelledby="problem-heading">
+          <h2 id="problem-heading"><span>2.</span> The problem</h2>
+          <label class="form-field" for="problem-description">
+            <span>Describe what happened</span>
+            <textarea id="problem-description" name="description" placeholder="e.g. Car won't start, clicking sound when turning the key" required></textarea>
+          </label>
+          <fieldset class="photo-fieldset">
+            <legend>Photos <span>(up to 5)</span></legend>
+            <div class="photo-grid">
+              <label class="photo-upload" for="photo-1"><input id="photo-1" name="photos" type="file" accept="image/*" /><span class="photo-content"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add photo</span></span></label>
+              <label class="photo-upload" for="photo-2"><input id="photo-2" name="photos" type="file" accept="image/*" /><span class="photo-content"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add photo</span></span></label>
+              <label class="photo-upload" for="photo-3"><input id="photo-3" name="photos" type="file" accept="image/*" /><span class="photo-content"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add photo</span></span></label>
+              <label class="photo-upload" for="photo-4"><input id="photo-4" name="photos" type="file" accept="image/*" /><span class="photo-content"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add photo</span></span></label>
+              <label class="photo-upload" for="photo-5"><input id="photo-5" name="photos" type="file" accept="image/*" /><span class="photo-content"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add photo</span></span></label>
+            </div>
+            <p class="photo-count" id="photo-count" aria-live="polite">0 of 5 photos added</p>
+          </fieldset>
+        </section>
+
+        <section class="form-section" id="part-needed" aria-labelledby="part-heading">
+          <h2 id="part-heading"><span>3.</span> The part you need</h2>
+          <label class="uncertain-option">
+            <input id="unsure-part" name="unsure" type="checkbox" />
+            <span class="checkbox-mark" aria-hidden="true"></span>
+            <span>I am not sure which part I need — please help me identify it</span>
+          </label>
+          <div class="part-fields">
+            <label class="form-field">
+              <span>Part name</span>
+              <input id="part-name" name="part" type="text" placeholder="e.g. Starter motor, brake pads" required />
+            </label>
+            <label class="form-field">
+              <span>Category</span>
+              <select id="part-category" name="category" required>
+                <option value="">Choose a category</option>
+                <option>Engine parts</option>
+                <option>Brakes &amp; suspension</option>
+                <option>Electrical</option>
+                <option>Body parts</option>
+                <option>Transmission</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label class="form-field">
+              <span>Preferred condition</span>
+              <select name="condition">
+                <option value="">New, used or refurbished</option>
+                <option>New</option>
+                <option>Used</option>
+                <option>Refurbished</option>
+                <option>Any condition</option>
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <section class="form-section location-section" aria-labelledby="location-heading">
+          <h2 id="location-heading"><span>4.</span> Your location</h2>
+          <label class="form-field">
+            <span>How should we find you?</span>
+            <select id="location-method" name="locationMethod">
+              <option value="manual">Enter my location</option>
+              <option value="gps">Use my GPS location</option>
+            </select>
+          </label>
+          <div class="location-fields">
+            <label class="form-field">
+              <span>County</span>
+              <select id="county" name="county" required>
+                <option value="">Select county</option>
+                <option>Nairobi</option>
+                <option>Kiambu</option>
+                <option>Kajiado</option>
+                <option>Mombasa</option>
+                <option>Nakuru</option>
+                <option>Machakos</option>
+                <option>Kisumu</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label class="form-field">
+              <span>Area / estate / road</span>
+              <input id="area" name="area" type="text" placeholder="e.g. Thika Road near Roysambu" required />
+            </label>
+          </div>
+        </section>
+
+        <div class="submit-row">
+          <button class="submit-button" type="submit">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-7.5 18-3.8-7.7L2 9.5 21 3Z"/><path d="m9.7 13.3 5-5"/></svg>
+            Send request to nearby sellers
+          </button>
+          <span class="secure-note">This frontend demo does not transmit or store your details.</span>
+        </div>
+        <p class="form-feedback" id="form-feedback" role="status" aria-live="polite" tabindex="-1"></p>
+      </form>
+
+      <footer class="site-footer">
+        <span>SpareLink · Breakdown help and spare parts across Kenya</span>
+        <a href="index.html">Account sign in</a>
+      </footer>
+    </main>
+
+    <dialog class="vehicle-dialog" id="vehicle-dialog">
+      <form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="Close dialog">×</button></form>
+      <p class="eyebrow">YOUR GARAGE</p>
+      <h2>Add a vehicle</h2>
+      <form id="vehicle-form" class="dialog-form">
+        <div class="dialog-fields-grid">
+          <label>Make<input name="make" placeholder="e.g. Toyota" required /></label>
+          <label>Model<input name="model" placeholder="e.g. Fielder" required /></label>
+          <label>Year<input name="year" type="number" min="1950" max="2027" placeholder="2015" required /></label>
+          <label>Registration number<input name="registration" placeholder="e.g. KDA 123A" required /></label>
+        </div>
+        <button class="submit-button" type="submit">Add vehicle</button>
+      </form>
+    </dialog>
+
+    <div class="toast" id="report-toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

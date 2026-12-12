@@ -1,0 +1,17 @@
+:root {
+  font-size: 150%;
+  --ink: #191b1d;
+  --navy: #17243b;
+  --muted: #788190;
+  --line: #e5e9f0;
+  --green: #245c4b;
+  --green-dark: #194839;
+  --orange: #e87511;
+  --red: #bd3b36;
+  --soft: #f7f8f6;
+}
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid rgba(36, 92, 75, .22);
+  outline-offset: 2px;
+}

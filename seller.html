@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f2f4f8" />
+    <meta name="description" content="Manage your SpareLink seller profile, parts, and orders." />
+    <title>Seller hub | SpareLink</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/tokens.css" />
+    <link rel="stylesheet" href="assets/css/seller.css" />
+    <script src="assets/js/seller.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav-inner" aria-label="Main navigation">
+        <a class="wordmark" href="index.html" aria-label="SpareLink home">
+          <span class="wordmark-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none"><path d="M3 8 14 3v26L3 24V8Z" fill="currentColor"/><path d="m19 7 10 5v17l-10-5V7Z" fill="currentColor" opacity=".62"/><path d="m14 3 5 4v17l-5 5V3Z" fill="currentColor" opacity=".32"/></svg>
+          </span>
+          SpareLink
+        </a>
+        <div class="nav-actions">
+          <a class="find-parts-link" href="#nearby-requests">Find parts</a>
+          <a class="find-parts-link" href="user-dashboard.html">Customer view</a>
+          <a class="avatar-link" href="#seller-profile" aria-label="Seller profile">JK</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="dashboard">
+      <section class="seller-heading" id="seller-profile" aria-labelledby="seller-name">
+        <div>
+          <p class="section-kicker">SELLER HUB <span class="sample-data-tag">Sample data</span></p>
+          <h1 id="seller-name">Kirinyaga Rd Auto Spares</h1>
+          <p class="heading-subtitle">Requests, quotations, stock and sales.</p>
+        </div>
+        <button class="outline-button" type="button" id="edit-profile">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12.9 3.2 3.9 3.9M3.3 16.7l3.5-.7L16 6.8a1.8 1.8 0 0 0-2.5-2.5l-9.2 9.2-.7 3.2Z"/></svg>
+          Edit profile
+        </button>
+      </section>
+
+      <section class="metric-grid" aria-label="Seller activity summary">
+        <article class="metric-card"><span>Open nearby requests</span><strong>8</strong></article>
+        <article class="metric-card"><span>Pending quotations</span><strong>3</strong></article>
+        <article class="metric-card"><span>Completed sales</span><strong>12</strong></article>
+      </section>
+
+      <section class="dashboard-section" id="nearby-requests" aria-labelledby="requests-heading">
+        <div class="section-heading">
+          <h2 id="requests-heading">Nearby breakdown requests</h2>
+        </div>
+        <div class="filter-row">
+          <label class="filter-control">
+            <span>Country</span>
+            <select id="country-filter">
+              <option value="all">All countries</option>
+              <option value="kenya">Kenya</option>
+              <option value="uganda">Uganda</option>
+              <option value="tanzania">Tanzania</option>
+            </select>
+          </label>
+          <label class="filter-control">
+            <span>Part category</span>
+            <select id="category-filter">
+              <option value="all">All categories</option>
+              <option value="engine">Engine parts</option>
+              <option value="body">Body parts</option>
+              <option value="electrical">Electrical</option>
+            </select>
+          </label>
+          <button class="outline-button clear-button" type="button" id="clear-filters">Clear filters</button>
+        </div>
+        <article class="request-card" data-country="kenya" data-category="engine">
+          <div class="card-title-row">
+            <h3>Toyota Probox 2012 · KCB 482M</h3>
+            <span class="status-pill">Submitted</span>
+          </div>
+          <p>Engine Parts · Alternator · Used</p>
+          <p class="muted-line">Thika Road, Roysambu, Nairobi <span aria-hidden="true">·</span> 5 offers <span aria-hidden="true">·</span> Today</p>
+        </article>
+        <p class="empty-state" id="request-empty" hidden>No requests match these filters.</p>
+      </section>
+
+      <section class="dashboard-section" aria-labelledby="quotations-heading">
+        <div class="section-heading"><h2 id="quotations-heading">My quotations</h2></div>
+        <article class="quotation-card">
+          <div class="card-title-row">
+            <h3>Toyota Probox 2012 · KCB 482M</h3>
+            <span class="status-pill" id="quotation-status">Draft</span>
+          </div>
+          <p class="muted-line"><strong id="quotation-price">KSh 2,400</strong> + <span id="quotation-delivery">KSh 300 delivery</span> <span aria-hidden="true">·</span> Updated today</p>
+          <p class="quote-note" id="quotation-note" hidden></p>
+          <button class="outline-button quotation-edit-button" type="button" id="edit-quotation">Edit quotation</button>
+        </article>
+      </section>
+
+      <section class="dashboard-section sales-section" aria-labelledby="sales-heading">
+        <div class="section-heading"><h2 id="sales-heading">Sales &amp; accepted orders</h2></div>
+        <p class="section-note">Sample orders only. No payments are processed in this frontend demo.</p>
+        <div class="orders-table" role="table" aria-label="Sales and accepted orders">
+          <div class="order-row order-header" role="row">
+            <span role="columnheader">Item</span>
+            <span role="columnheader">Customer</span>
+            <span role="columnheader">Amount</span>
+            <span role="columnheader">Payment</span>
+            <span role="columnheader">Delivery</span>
+          </div>
+          <div class="order-row" role="row">
+            <span class="order-item" role="cell">Alternator · Toyota Probox 2012</span>
+            <span role="cell">Wanjiru Kamau</span>
+            <span role="cell">KSh 2,400</span>
+            <span role="cell"><span class="status-pill">Pending</span></span>
+            <span role="cell"><span class="status-pill">Preparing</span></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="dashboard-section inventory-section" aria-labelledby="inventory-heading">
+        <div class="section-heading inventory-heading">
+          <h2 id="inventory-heading">My inventory</h2>
+          <button class="add-button" type="button" id="add-listing">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>
+            Add listing
+          </button>
+        </div>
+        <div class="inventory-grid" id="inventory-grid">
+          <article class="inventory-card">
+            <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&amp;fit=crop&amp;w=650&amp;q=80" alt="Auto workshop with vehicle parts" />
+            <div class="inventory-card-body">
+              <h3>Brake pads (front)</h3>
+              <p>Toyota Axio, Fielder · 2013–2018</p>
+              <span class="condition-tag">Used</span>
+              <div class="price-row"><span>Price</span><strong>KSh 1,200</strong></div>
+              <div class="stock-row"><span>In stock: <strong class="stock-count">12</strong></span><button class="stock-button" type="button" aria-label="Increase Brake pads stock">+</button></div>
+            </div>
+          </article>
+          <article class="inventory-card is-low-stock">
+            <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&amp;fit=crop&amp;w=650&amp;q=75" alt="Auto workshop and spare parts" />
+            <div class="inventory-card-body">
+              <h3>Alternator</h3>
+              <p>Toyota Probox · 2007–2014</p>
+              <span class="condition-tag">Refurbished</span>
+              <div class="price-row"><span>Price</span><strong>KSh 5,800</strong></div>
+              <div class="stock-row"><span>In stock: <strong class="stock-count">3</strong></span><button class="stock-button" type="button" aria-label="Increase Alternator stock">+</button></div>
+            </div>
+          </article>
+          <article class="inventory-card is-low-stock">
+            <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&amp;fit=crop&amp;w=650&amp;q=70" alt="Spare parts in an auto workshop" />
+            <div class="inventory-card-body">
+              <h3>Headlight assembly</h3>
+              <p>Nissan Note · 2008–2012</p>
+              <span class="condition-tag">Used</span>
+              <div class="price-row"><span>Price</span><strong>KSh 4,500</strong></div>
+              <div class="stock-row"><span>In stock: <strong class="stock-count">7</strong></span><button class="stock-button" type="button" aria-label="Increase Headlight assembly stock">+</button></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="dashboard-section reviews-section" aria-labelledby="reviews-heading">
+        <div class="section-heading"><h2 id="reviews-heading">Customer reviews</h2></div>
+        <article class="review-card">
+          <div class="review-topline">
+            <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
+            <strong>Otieno Ouma</strong>
+          </div>
+          <p>Fast delivery and the part fit perfectly.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>SpareLink · Breakdown help and spare parts across Kenya</span>
+      <a href="index.html">Account sign in</a>
+    </footer>
+
+    <dialog class="seller-dialog" id="profile-dialog">
+      <form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="Close dialog">×</button></form>
+      <p class="section-kicker">SELLER DETAILS</p>
+      <h2>Edit profile</h2>
+      <form id="profile-form" class="dialog-form">
+        <label>Business name<input name="business" value="Kirinyaga Rd Auto Spares" required /></label>
+        <label>Location<input name="location" value="Nairobi, Kenya" required /></label>
+        <button class="add-button dialog-submit" type="submit">Save changes</button>
+      </form>
+    </dialog>
+
+    <dialog class="seller-dialog" id="listing-dialog">
+      <form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="Close dialog">×</button></form>
+      <p class="section-kicker">GROW YOUR INVENTORY</p>
+      <h2>Add a listing</h2>
+      <form id="listing-form" class="dialog-form">
+        <label>Part name<input name="part" placeholder="e.g. Front brake pads" required /></label>
+        <label>Vehicle fitment<input name="vehicle" placeholder="e.g. Toyota Axio 2016" required /></label>
+        <div class="dialog-fields-row">
+          <label>Condition<select name="condition"><option>Used</option><option>New</option><option>Refurbished</option></select></label>
+          <label>Price (KSh)<input name="price" type="number" min="1" placeholder="1200" required /></label>
+        </div>
+        <label>Quantity in stock<input name="quantity" type="number" min="0" value="1" required /></label>
+        <button class="add-button dialog-submit" type="submit">Add to inventory</button>
+      </form>
+    </dialog>
+
+    <dialog class="seller-dialog" id="quotation-dialog" aria-labelledby="quotation-dialog-title">
+      <form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="Close dialog">×</button></form>
+      <p class="section-kicker">CUSTOMER REQUEST · SL-2048</p>
+      <h2 id="quotation-dialog-title">Update quotation</h2>
+      <form id="quotation-form" class="dialog-form">
+        <div class="dialog-fields-row">
+          <label>Part price (KSh)<input name="price" type="number" min="1" value="2400" required /></label>
+          <label>Delivery fee (KSh)<input name="delivery" type="number" min="0" value="300" required /></label>
+        </div>
+        <label>Message to customer<textarea name="note" rows="3" maxlength="300" placeholder="Add availability, warranty, or delivery details"></textarea></label>
+        <button class="add-button dialog-submit" type="submit">Save demo quotation</button>
+      </form>
+      <p class="demo-dialog-note">This only updates the local demo; it does not send an offer.</p>
+    </dialog>
+
+    <div class="toast" id="seller-toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

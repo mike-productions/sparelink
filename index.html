@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f5f3" />
+    <meta
+      name="description"
+      content="Sign in or create your Spare Link account."
+    />
+    <title>Welcome back | Spare Link</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/tokens.css" />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <script src="assets/js/script.js" defer></script>
+  </head>
+  <body>
+    <main class="auth-shell">
+      <section class="auth-card" aria-label="Spare Link account access">
+        <div class="form-side">
+          <a class="brand" href="index.html" aria-label="Spare Link home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 42 42" fill="none">
+                <path d="M5 10.5 18.5 4v32L5 29.5v-19Z" fill="currentColor" />
+                <path d="M23.5 9.5 37 16v22l-13.5-6.5v-22Z" fill="currentColor" opacity=".66" />
+                <path d="m18.5 4 5 5.5v22l-5 4.5v-32Z" fill="currentColor" opacity=".35" />
+              </svg>
+            </span>
+            <span>spare<span class="brand-light">link</span></span>
+          </a>
+
+          <div class="form-content">
+            <section class="auth-view is-active" data-view="login" aria-labelledby="login-title">
+              <p class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</p>
+              <h1 id="login-title">Welcome back</h1>
+              <p class="subtitle">Log in to pick up right where you left off.</p>
+
+              <div class="login-methods" role="group" aria-label="Choose sign-in method">
+                <button class="method-button is-selected" type="button" data-login-method="email" aria-pressed="true">Email</button>
+                <button class="method-button" type="button" data-login-method="phone" aria-pressed="false">Phone number</button>
+              </div>
+              <form id="login-form" class="auth-form">
+                <label class="field-label" for="login-identifier" id="login-identifier-label">Email address</label>
+                <div class="input-wrap">
+                  <svg class="input-icon" id="login-identifier-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="m4.5 7 7.5 6 7.5-6"/></svg>
+                  <input id="login-identifier" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+                </div>
+
+                <div class="label-row">
+                  <label class="field-label" for="login-password">Password</label>
+                  <button class="text-button" type="button" data-navigate="forgot">Forgot password?</button>
+                </div>
+                <div class="input-wrap">
+                  <svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+                  <input id="login-password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required minlength="6" />
+                  <button class="password-toggle" type="button" aria-label="Show password" data-password-toggle="login-password">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6.2 9.5-6.2 9.5 6.2 9.5 6.2-3.4 6.2-9.5 6.2S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.7"/></svg>
+                  </button>
+                </div>
+
+                <label class="check-row"><input type="checkbox" name="remember" /><span class="custom-check" aria-hidden="true"></span><span>Keep me signed in</span></label>
+                <button class="primary-button" type="submit">Log in <span aria-hidden="true">→</span></button>
+              </form>
+
+              <div class="social-divider"><span>or continue with</span></div>
+              <div class="social-buttons">
+                <button class="social-button" type="button" data-provider="Google" aria-label="Continue with Google">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.23c0-.72-.06-1.42-.18-2.09H12v3.96h5.38a4.6 4.6 0 0 1-2 3.02v2.52h3.24c1.9-1.75 2.98-4.33 2.98-7.41Z"/><path fill="#34A853" d="M12 22c2.7 0 4.96-.9 6.62-2.44l-3.24-2.52c-.9.6-2.04.96-3.38.96-2.6 0-4.8-1.76-5.58-4.13H3.08v2.6A10 10 0 0 0 12 22Z"/><path fill="#FBBC05" d="M6.42 13.87a6 6 0 0 1 0-3.74v-2.6H3.08a10 10 0 0 0 0 8.94l3.34-2.6Z"/><path fill="#EA4335" d="M12 6c1.47 0 2.79.5 3.82 1.5l2.86-2.86C16.95 3.02 14.7 2 12 2a10 10 0 0 0-8.92 5.53l3.34 2.6C7.2 7.76 9.4 6 12 6Z"/></svg>
+                  <span>Google</span>
+                </button>
+                <button class="social-button" type="button" data-provider="Apple" aria-label="Continue with Apple">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.37 12.67c.02 2.2 1.93 2.94 1.95 2.95-.02.05-.3 1.04-.98 2.06-.6.89-1.23 1.78-2.22 1.8-.97.02-1.28-.58-2.39-.58-1.1 0-1.45.56-2.36.6-.95.03-1.67-.97-2.28-1.85-1.24-1.8-2.18-5.09-.91-7.31.63-1.1 1.75-1.8 2.97-1.82.92-.02 1.79.63 2.36.63.57 0 1.64-.78 2.77-.67.47.02 1.79.19 2.64 1.43-.07.04-1.58.92-1.55 2.76Zm-1.82-6.02c.5-.6.84-1.43.75-2.26-.72.03-1.6.48-2.12 1.08-.47.54-.88 1.38-.77 2.19.81.06 1.64-.41 2.14-1.01Z"/></svg>
+                  <span>Apple</span>
+                </button>
+              </div>
+              <p class="switch-copy">New to Spare Link? <button class="text-button strong" type="button" data-navigate="signup">Create an account</button></p>
+              <p class="legal-copy">Read our <button class="legal-trigger" type="button" data-legal="terms">demo terms</button> and <button class="legal-trigger" type="button" data-legal="privacy">privacy notice</button>.</p>
+            </section>
+
+            <section class="auth-view" data-view="signup" aria-labelledby="signup-title" aria-hidden="true">
+              <p class="eyebrow">A BETTER WAY TO CONNECT</p>
+              <h1 id="signup-title">Create your account</h1>
+              <p class="subtitle">Join Spare Link and get things moving.</p>
+
+              <form id="signup-form" class="auth-form">
+                <label class="field-label" for="signup-name">Your name</label>
+                <div class="input-wrap">
+                  <svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
+                  <input id="signup-name" name="name" type="text" placeholder="Alex Morgan" autocomplete="name" required />
+                </div>
+                <label class="field-label" for="signup-email">Email address</label>
+                <div class="input-wrap">
+                  <svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="m4.5 7 7.5 6 7.5-6"/></svg>
+                  <input id="signup-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+                </div>
+                <label class="field-label" for="signup-password">Create a password</label>
+                <div class="input-wrap">
+                  <svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+                  <input id="signup-password" name="password" type="password" placeholder="At least 8 characters" autocomplete="new-password" required minlength="8" />
+                  <button class="password-toggle" type="button" aria-label="Show password" data-password-toggle="signup-password">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6.2 9.5-6.2 9.5 6.2 9.5 6.2-3.4 6.2-9.5 6.2S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.7"/></svg>
+                  </button>
+                </div>
+                <label class="field-label" for="signup-confirm-password">Confirm password</label>
+                <div class="input-wrap">
+                  <svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+                  <input id="signup-confirm-password" name="passwordConfirmation" type="password" placeholder="Re-enter your password" autocomplete="new-password" required minlength="8" />
+                  <button class="password-toggle" type="button" aria-label="Show confirmed password" data-password-toggle="signup-confirm-password">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6.2 9.5-6.2 9.5 6.2 9.5 6.2-3.4 6.2-9.5 6.2S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.7"/></svg>
+                  </button>
+                </div>
+                <label class="check-row"><input type="checkbox" required /><span class="custom-check" aria-hidden="true"></span><span>I understand this is a demo; no account will be created.</span></label>
+                <p class="signup-legal-links"><button class="legal-trigger" type="button" data-legal="terms">Review demo terms</button><button class="legal-trigger" type="button" data-legal="privacy">Privacy notice</button></p>
+                <button class="primary-button" type="submit">Create account <span aria-hidden="true">→</span></button>
+              </form>
+
+              <p class="switch-copy">Already have an account? <button class="text-button strong" type="button" data-navigate="login">Log in</button></p>
+              <p class="legal-copy">This demo does not send or store your personal details.</p>
+            </section>
+
+            <section class="auth-view" data-view="forgot" aria-labelledby="forgot-title" aria-hidden="true">
+              <button class="back-button" type="button" data-navigate="login"><span aria-hidden="true">←</span> Back to login</button>
+              <div class="step-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4.5 7 7.5 6 7.5-6"/><path d="m8 16 2 2 5-5"/></svg>
+              </div>
+              <p class="eyebrow">IT HAPPENS TO THE BEST OF US</p>
+              <h1 id="forgot-title">Forgot password?</h1>
+              <p class="subtitle">Enter an email address to preview password recovery. This demo does not send a reset email.</p>
+
+              <form id="forgot-form" class="auth-form">
+                <label class="field-label" for="forgot-email">Email address</label>
+                <div class="input-wrap">
+                  <svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="m4.5 7 7.5 6 7.5-6"/></svg>
+                  <input id="forgot-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+                </div>
+                <button class="primary-button" type="submit">Preview recovery flow <span aria-hidden="true">→</span></button>
+              </form>
+              <p class="legal-copy">Remember your password? <button class="text-button strong" type="button" data-navigate="login">Log in</button></p>
+            </section>
+
+            <section class="auth-view" data-view="otp" aria-labelledby="otp-title" aria-hidden="true">
+              <button class="back-button" type="button" data-navigate="login"><span aria-hidden="true">←</span> Back to login</button>
+              <div class="step-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/><path d="M12 14v3"/></svg>
+              </div>
+              <p class="eyebrow">ONE LAST STEP</p>
+              <h1 id="otp-title">Enter your demo code</h1>
+              <p class="subtitle">Enter any 6-digit demo code to continue for <strong id="otp-destination">your email</strong>.</p>
+
+              <form id="otp-form" class="auth-form">
+                <label class="field-label otp-label" for="otp-1">Your verification code</label>
+                <div class="otp-inputs" role="group" aria-label="Six-digit verification code">
+                  <input id="otp-1" class="otp-input" inputmode="numeric" autocomplete="one-time-code" aria-label="Digit 1" maxlength="1" required />
+                  <input class="otp-input" inputmode="numeric" aria-label="Digit 2" maxlength="1" required />
+                  <input class="otp-input" inputmode="numeric" aria-label="Digit 3" maxlength="1" required />
+                  <span class="otp-divider" aria-hidden="true"></span>
+                  <input class="otp-input" inputmode="numeric" aria-label="Digit 4" maxlength="1" required />
+                  <input class="otp-input" inputmode="numeric" aria-label="Digit 5" maxlength="1" required />
+                  <input class="otp-input" inputmode="numeric" aria-label="Digit 6" maxlength="1" required />
+                </div>
+                <p class="form-message" id="otp-message" role="status" aria-live="polite"></p>
+                <button class="primary-button" type="submit">Verify &amp; continue <span aria-hidden="true">→</span></button>
+              </form>
+              <p class="resend-copy">Didn’t get a code? <button class="text-button strong" id="resend-code" type="button">Resend code</button></p>
+              <p class="legal-copy">No verification message is sent and no account is verified.</p>
+            </section>
+
+            <section class="auth-view" data-view="success" aria-labelledby="success-title" aria-hidden="true">
+              <div class="success-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg>
+              </div>
+              <p class="eyebrow">DEMO COMPLETE</p>
+              <h1 id="success-title">You’ve completed the demo</h1>
+              <p class="subtitle">No account was created or verified. Connect authentication services to enable sign-in.</p>
+              <button class="primary-button" type="button" data-navigate="login">Back to sign in <span aria-hidden="true">→</span></button>
+            </section>
+          </div>
+        </div>
+
+        <aside class="visual-side" aria-label="Discover what's possible with Spare Link">
+          <div class="visual-photo" aria-hidden="true"></div>
+          <div class="visual-shade" aria-hidden="true"></div>
+          <div class="visual-topline"><span class="live-dot"></span> A world of possibility</div>
+          <div class="visual-copy">
+            <p class="visual-kicker">MAKE ROOM FOR MORE</p>
+            <h2>Find your next<br />way forward.</h2>
+            <p>Good things happen when everything connects. Let’s get you there.</p>
+          </div>
+          <div class="visual-bottom">
+            <div class="avatar-stack" aria-hidden="true"><span>J</span><span>M</span><span>A</span><span>+</span></div>
+            <p><strong>Good company.</strong><br />Better connections.</p>
+          </div>
+          <div class="image-credit">THE CITY IS YOURS &nbsp;·&nbsp; SPARE LINK</div>
+        </aside>
+      </section>
+      <div class="page-note"><span>© 2026 Spare Link</span><span>Made for what’s next <span aria-hidden="true">↗</span></span></div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+    <dialog class="legal-dialog" id="legal-dialog" aria-labelledby="legal-dialog-title">
+      <form method="dialog" class="dialog-close-form"><button class="dialog-close" type="submit" aria-label="Close notice">×</button></form>
+      <p class="eyebrow">FRONTEND DEMONSTRATION</p>
+      <h2 id="legal-dialog-title"></h2>
+      <p id="legal-dialog-copy"></p>
+      <form method="dialog"><button class="primary-button legal-close-button" type="submit">Close notice</button></form>
+    </dialog>
+  </body>
+</html>

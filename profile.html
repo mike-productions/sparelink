@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f2f4f8" />
+    <meta name="description" content="Manage your SpareLink profile and account security settings." />
+    <title>Your profile | SpareLink</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/tokens.css" />
+    <link rel="stylesheet" href="assets/css/profile.css" />
+    <script src="assets/js/profile.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav-inner" aria-label="Main navigation">
+        <a class="wordmark" href="index.html" aria-label="SpareLink home">
+          <span class="wordmark-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none"><path d="M3 8 14 3v26L3 24V8Z" fill="currentColor"/><path d="m19 7 10 5v17l-10-5V7Z" fill="currentColor" opacity=".62"/><path d="m14 3 5 4v17l-5 5V3Z" fill="currentColor" opacity=".32"/></svg>
+          </span>
+          SpareLink
+        </a>
+        <a class="find-parts-link" href="report.html">Find parts</a>
+      </nav>
+    </header>
+
+    <main class="profile-page">
+      <div class="page-heading">
+        <h1>Your profile</h1>
+        <p>Keep your contact details up to date so buyers and sellers can reach you.</p>
+      </div>
+
+      <form class="settings-card profile-card" id="profile-form">
+        <div class="profile-intro">
+          <div class="avatar" id="profile-avatar" aria-hidden="true">WJ</div>
+          <div>
+            <h2 id="profile-display-name">Wanjiru Kamau</h2>
+            <span class="role-badge">Customer</span>
+          </div>
+        </div>
+
+        <label class="form-field photo-field">
+          <span>Profile / shop photo</span>
+          <span class="photo-control">
+            <input id="profile-photo" name="photo" type="file" accept="image/*" />
+            <span class="photo-button">Upload photo</span>
+            <span class="photo-filename" id="photo-filename">Choose an image (optional)</span>
+          </span>
+        </label>
+
+        <div class="profile-fields">
+          <label class="form-field">
+            <span>Full name</span>
+            <input id="full-name" name="name" type="text" value="Wanjiru Kamau" autocomplete="name" required />
+          </label>
+          <label class="form-field">
+            <span>Phone number</span>
+            <input name="phone" type="tel" placeholder="+254 7XX XXX XXX" autocomplete="tel" required />
+          </label>
+          <label class="form-field">
+            <span>WhatsApp number</span>
+            <input name="whatsapp" type="tel" placeholder="+254 7XX XXX XXX" autocomplete="tel" />
+          </label>
+          <label class="form-field county-field">
+            <span>County</span>
+            <select name="county" required>
+              <option value="">Select county</option>
+              <option>Nairobi</option>
+              <option>Kiambu</option>
+              <option>Kajiado</option>
+              <option>Mombasa</option>
+              <option>Nakuru</option>
+              <option>Machakos</option>
+              <option>Kisumu</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label class="form-field location-field">
+            <span>Shop / workshop location</span>
+            <input name="location" type="text" placeholder="e.g. Kirinyaga Road, Nairobi" autocomplete="street-address" required />
+          </label>
+        </div>
+        <div class="form-actions">
+          <button class="primary-button" type="submit">Save profile</button>
+          <span class="demo-hint">Changes are previewed locally in this frontend demo.</span>
+        </div>
+      </form>
+
+      <section class="settings-card security-card" aria-labelledby="password-heading">
+        <div class="card-heading">
+          <div>
+            <p class="section-kicker">ACCOUNT SECURITY</p>
+            <h2 id="password-heading">Update password</h2>
+            <p class="card-description">Choose a strong password you don’t use anywhere else.</p>
+          </div>
+          <span class="security-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          </span>
+        </div>
+        <form id="password-form" class="password-form">
+          <label class="form-field password-field">
+            <span>Current password</span>
+            <span class="password-wrap">
+              <input id="current-password" name="currentPassword" type="password" autocomplete="current-password" placeholder="Enter current password" required />
+              <button class="password-toggle" type="button" aria-label="Show current password" data-password-toggle="current-password">Show</button>
+            </span>
+          </label>
+          <label class="form-field password-field">
+            <span>New password</span>
+            <span class="password-wrap">
+              <input id="new-password" name="newPassword" type="password" autocomplete="new-password" placeholder="At least 8 characters" required minlength="8" />
+              <button class="password-toggle" type="button" aria-label="Show new password" data-password-toggle="new-password">Show</button>
+            </span>
+          </label>
+          <label class="form-field password-field">
+            <span>Confirm new password</span>
+            <span class="password-wrap">
+              <input id="confirm-password" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Re-enter new password" required minlength="8" />
+              <button class="password-toggle" type="button" aria-label="Show confirmed password" data-password-toggle="confirm-password">Show</button>
+            </span>
+          </label>
+          <div class="password-actions">
+            <button class="primary-button" type="submit">Update password</button>
+            <span class="demo-hint">Password changes require a secure backend connection.</span>
+          </div>
+        </form>
+      </section>
+
+      <section class="settings-card danger-card" aria-labelledby="delete-heading">
+        <div>
+          <p class="section-kicker danger-kicker">DANGER ZONE</p>
+          <h2 id="delete-heading">Delete your account</h2>
+          <p class="card-description">Permanently remove your SpareLink account and profile. This action cannot be undone.</p>
+        </div>
+        <button class="delete-button" id="open-delete-dialog" type="button">Delete account</button>
+      </section>
+
+      <footer class="site-footer">
+        <span>SpareLink · Breakdown help and spare parts across Kenya</span>
+        <a href="index.html">Sign out</a>
+      </footer>
+    </main>
+
+    <dialog class="confirm-dialog" id="delete-dialog" aria-labelledby="delete-dialog-title">
+      <form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="Close dialog">×</button></form>
+      <div class="warning-icon" aria-hidden="true">!</div>
+      <p class="section-kicker danger-kicker">THIS CANNOT BE UNDONE</p>
+      <h2 id="delete-dialog-title">Delete your account?</h2>
+      <p class="dialog-description">Your profile and account data will be permanently removed. To confirm, type <strong>DELETE</strong> below.</p>
+      <form id="delete-form" class="delete-form">
+        <label class="form-field" for="delete-confirmation">
+          <span>Type DELETE to confirm</span>
+          <input id="delete-confirmation" name="confirmation" type="text" autocomplete="off" required />
+        </label>
+        <p class="delete-note">This frontend demo will not delete real account data. A secure backend is required.</p>
+        <div class="dialog-actions">
+          <button class="secondary-button" type="button" id="cancel-delete">Cancel</button>
+          <button class="delete-button" type="submit" id="confirm-delete" disabled>Delete account</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="profile-toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
